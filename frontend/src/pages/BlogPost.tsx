@@ -74,6 +74,14 @@ export default function BlogPost() {
             ))}
           </div>
         </section>
+        <aside className="mt-10 rounded-xl border border-border/80 bg-card p-4 text-sm leading-relaxed text-muted-foreground" data-testid="author-box">
+          <p className="font-semibold text-foreground">Written by {BLOG_AUTHOR}</p>
+          <p className="mt-1">
+            Worked examples use fictional figures. This guide is general information, not tax or legal
+            advice; confirm rules for your business with a chartered accountant.{" "}
+            <Link to="/about" className="font-semibold text-foreground underline">About BillsFreind</Link>
+          </p>
+        </aside>
       </article>
 
       {tools.length > 0 && (

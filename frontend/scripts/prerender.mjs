@@ -31,6 +31,7 @@ try {
   const { SITE_URL, SITE_NAME, OG_IMAGE_PATH, OG_IMAGE_ALT } = await server.ssrLoadModule("/src/lib/site.ts");
   const { PAGE_META, toolJsonLd, homeJsonLd, toolFaqs, toolSteps, HOME_FAQS, withArticle, blogIndexJsonLd, postJsonLd } = seo;
   const blog = await server.ssrLoadModule("/src/lib/blog.ts");
+  const { TOOL_GUIDES } = await server.ssrLoadModule("/src/lib/toolGuides.ts");
   const { BLOG_POSTS, BLOG_AUTHOR, bodyHtml, postPath, readingMinutes, otherPosts } = blog;
 
   const template = await fs.readFile(path.join(dist, "index.html"), "utf8");
@@ -95,9 +96,7 @@ try {
         <p>${esc(description)}</p>
         ${extra}
         <nav aria-label="All generators"><p>Free bill and invoice generators:</p><ul>${navLinks}</ul></nav>
-        <p>BillsFriend needs JavaScript to build bills in your browser. Please enable JavaScript.</p>
-      </main>
-    </noscript>`;
+      </main>`;
   }
 
   function render(meta, content) {
@@ -134,7 +133,15 @@ try {
   await Promise.all(
     TOOL_PRESETS.map((t) => {
       const meta = { title: t.seoTitle, description: t.seoDescription, path: `/${t.id}` };
-      const extra = `<h2>How to create ${esc(withArticle(t.name.toLowerCase()))} online</h2><ol>${toolSteps(t).map((s) => `<li>${esc(s)}</li>`).join("")}</ol>` +
+      const g = TOOL_GUIDES[t.id];
+      const guideHtml = g
+        ? `<h2>About this ${esc(t.docTitle.toLowerCase())} generator</h2><p>${esc(g.intro)}</p>` +
+          `<h3>When to use it</h3><ul>${g.whenToUse.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` +
+          `<h3>What the fields mean</h3><ul>${g.fields.map((f) => `<li><strong>${esc(f.name)}:</strong> ${esc(f.meaning)}</li>`).join("")}</ul>` +
+          `<h3>${esc(g.example.title)}</h3><table><thead><tr>${g.example.head.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${g.example.rows.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table><p>${esc(g.example.note)}</p>` +
+          `<h3>Tips</h3><ul>${g.tips.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`
+        : "";
+      const extra = guideHtml + `<h2>How to create ${esc(withArticle(t.name.toLowerCase()))} online</h2><ol>${toolSteps(t).map((s) => `<li>${esc(s)}</li>`).join("")}</ol>` +
         `<h2>FAQ</h2>${toolFaqs(t).map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join("")}`;
       return write(meta.path, render({ ...meta, jsonLd: toolJsonLd(t) }, noscriptBlock({ h1: t.name, description: t.description, extra })));
     }),

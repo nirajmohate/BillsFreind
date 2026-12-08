@@ -4,6 +4,7 @@ import { Seo } from "@/components/Seo";
 import { DocumentEditor } from "@/components/DocumentEditor";
 import { getPreset, TOOL_PRESETS } from "@/lib/tools";
 import { postPath, postsForTool } from "@/lib/blog";
+import { ToolGuide } from "@/components/ToolGuide";
 import { relatedPresets, toolFaqs, toolJsonLd, toolSteps, withArticle } from "@/lib/seo";
 import NotFound from "@/pages/NotFound";
 
@@ -48,6 +49,8 @@ export default function EditorPage() {
         <div className="mt-8">
           <DocumentEditor key={`${preset.id}-${docId ?? "new"}`} preset={preset} docId={docId} />
         </div>
+
+        <ToolGuide preset={preset} />
 
         <section className="no-print mt-16 grid gap-10 md:grid-cols-2">
           <div>

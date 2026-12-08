@@ -44,6 +44,32 @@ export default function About() {
         </p>
       </div>
 
+      <section className="mt-10 space-y-4 text-sm leading-relaxed text-muted-foreground" data-testid="about-editorial">
+        <h2 className="font-heading text-lg font-bold text-foreground">Who runs BillsFreind</h2>
+        <p>
+          BillsFreind is an independent project built and maintained from India. There is no
+          large company behind it: the generators, the guides and the support emails are handled
+          by one small team. You can reach us any time at{" "}
+          <a href="mailto:mohateniraj@gmail.com" className="font-semibold text-foreground underline">mohateniraj@gmail.com</a>.
+        </p>
+        <h2 className="font-heading text-lg font-bold text-foreground">How we write our guides</h2>
+        <p>
+          Each guide in our <Link to="/blog" className="font-semibold text-foreground underline">blog</Link> is
+          written around a real billing task, such as numbering invoices, writing a plumber's bill
+          or telling an invoice from a receipt. Worked examples use fictional names and figures,
+          and we say so. Where a rule depends on turnover, state or business type, we tell you to
+          confirm it with a chartered accountant instead of guessing.
+        </p>
+        <p>
+          We update a guide when a rule or a form changes, and show the updated date on the post.
+          If you spot a mistake, email us and we will correct it.
+        </p>
+        <p>
+          BillsFreind provides general information and billing tools. It is not tax, legal or
+          accounting advice.
+        </p>
+      </section>
+
       <div className="mt-8">
         <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">Follow along</p>
         <p className="mt-2 text-sm text-muted-foreground">Tutorials, new bill formats and updates on Instagram and YouTube.</p>

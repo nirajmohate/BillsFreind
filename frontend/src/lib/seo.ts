@@ -1,3 +1,4 @@
+import { TOOL_GUIDES } from "./toolGuides";
 // Page metadata + structured data shared by the React app (Seo.tsx) and the build-time
 // prerender script (scripts/prerender.mjs), so crawlers see the same thing with or without JS.
 
@@ -138,6 +139,7 @@ export function toolFaqs(preset: ToolPreset) {
     { q: `Is this ${preset.name.toLowerCase()} generator free?`, a: "Yes — completely free with unlimited documents, no sign-up and no watermark on the output." },
     { q: `Can I download the ${preset.docTitle.toLowerCase()} as PDF?`, a: "Yes. Press “Download PDF” and pick “Save as PDF” in your browser's print dialog — the output is a print-ready A4 document." },
     { q: "Is my data safe?", a: "Everything is created in your browser. Your business details and documents are never uploaded to a server." },
+    ...(TOOL_GUIDES[preset.id]?.faqs ?? []),
   ];
 }
 
