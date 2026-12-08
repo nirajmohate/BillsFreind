@@ -160,7 +160,7 @@ try {
   pages.push({ loc: bm.path, changefreq: bm.changefreq, priority: bm.priority, lastmod: BLOG_POSTS.map((p) => p.updated).sort().pop() });
   for (const p of BLOG_POSTS) {
     const meta = { title: p.seoTitle, description: p.description, path: postPath(p), ogType: "article", published: p.published, jsonLd: postJsonLd(p) };
-    const article = `<article>${bodyHtml(p)}<h2>Frequently asked questions</h2>${p.faqs.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join("")}<h2>Related guides</h2><ul>${otherPosts(p.slug, 4).map((o) => `<li><a href="${postPath(o)}">${esc(o.title)}</a></li>`).join("")}</ul><p>By ${esc(BLOG_AUTHOR)} · ${esc(p.published)} · ${readingMinutes(p)} min read</p></article>`;
+    const article = `<article>${bodyHtml(p)}<h2>Frequently asked questions</h2>${p.faqs.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join("")}<h2>Related guides</h2><ul>${otherPosts(p.slug, 4).map((o) => `<li><a href="${postPath(o)}">${esc(o.title)}</a></li>`).join("")}</ul><p>By ${esc(BLOG_AUTHOR)}, Founder of BillsFreind · ${esc(p.published)} · ${readingMinutes(p)} min read</p></article>`;
     await write(meta.path, render(meta, noscriptBlock({ h1: p.title, description: p.excerpt, extra: article })));
     pages.push({ loc: meta.path, changefreq: "monthly", priority: 0.8, lastmod: p.updated });
   }

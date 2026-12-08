@@ -48,16 +48,16 @@ export default function About() {
         <h2 className="font-heading text-lg font-bold text-foreground">Who runs BillsFreind</h2>
         <img
           src="/team/founder.jpg"
-          alt="Founder of BillsFreind"
+          alt="Niraj Mohate, founder of BillsFreind"
           width={240}
           height={298}
           loading="lazy"
           className="h-auto w-28 rounded-xl border border-border/80 object-cover"
         />
         <p>
-          BillsFreind is an independent project built and maintained from India. There is no
-          large company behind it: the generators, the guides and the support emails are handled
-          by one small team. You can reach us any time at{" "}
+          <strong className="text-foreground">Niraj Mohate</strong> founded and maintains BillsFreind from India.
+          It is an independent project with no large company behind it: the generators, the guides
+          and the support emails are handled by a very small team. You can reach us any time at{" "}
           <a href="mailto:mohateniraj@gmail.com" className="font-semibold text-foreground underline">mohateniraj@gmail.com</a>.
         </p>
         <h2 className="font-heading text-lg font-bold text-foreground">How we write our guides</h2>

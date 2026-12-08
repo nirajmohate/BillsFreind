@@ -230,7 +230,7 @@ export function postJsonLd(p: BlogPost): object[] {
       ...(p.keywords?.length ? { keywords: p.keywords.join(", ") } : {}),
       inLanguage: "en-IN",
       timeRequired: `PT${readingMinutes(p)}M`,
-      author: { "@type": "Organization", name: BLOG_AUTHOR, url: SITE_URL },
+      author: { "@type": "Person", name: BLOG_AUTHOR, jobTitle: "Founder, BillsFreind", url: absoluteUrl("/about"), image: absoluteUrl("/team/founder.jpg") },
       publisher: {
         "@type": "Organization",
         name: SITE_NAME,

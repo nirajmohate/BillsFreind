@@ -31,7 +31,8 @@ export interface BlogPost {
   faqs: Array<{ q: string; a: string }>;
 }
 
-export const BLOG_AUTHOR = "BillsFreind Team";
+export const BLOG_AUTHOR = "Niraj Mohate";
+export const BLOG_AUTHOR_ROLE = "Founder, BillsFreind";
 
 // -------------------------------------------------------------------- posts
 const BASE_POSTS: BlogPost[] = [

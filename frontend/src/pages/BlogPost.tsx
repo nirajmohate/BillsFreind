@@ -3,7 +3,7 @@ import { ChevronRight, Clock } from "lucide-react";
 import { BlogBlocks } from "@/components/BlogBlocks";
 import { Seo } from "@/components/Seo";
 import { SocialLinks } from "@/components/SocialLinks";
-import { BLOG_AUTHOR, getPost, otherPosts, postPath, readingMinutes } from "@/lib/blog";
+import { BLOG_AUTHOR, BLOG_AUTHOR_ROLE, getPost, otherPosts, postPath, readingMinutes } from "@/lib/blog";
 import { formatDate } from "@/lib/format";
 import { postJsonLd } from "@/lib/seo";
 import { getPreset } from "@/lib/tools";
@@ -75,7 +75,10 @@ export default function BlogPost() {
           </div>
         </section>
         <aside className="mt-10 rounded-xl border border-border/80 bg-card p-4 text-sm leading-relaxed text-muted-foreground" data-testid="author-box">
-          <p className="font-semibold text-foreground">Written by {BLOG_AUTHOR}</p>
+          <div className="flex items-center gap-3">
+            <img src="/team/founder.jpg" alt={BLOG_AUTHOR} width={48} height={48} loading="lazy" className="size-12 rounded-full object-cover object-top" />
+            <p className="font-semibold text-foreground">Written by {BLOG_AUTHOR}<span className="block text-xs font-normal text-muted-foreground">{BLOG_AUTHOR_ROLE}</span></p>
+          </div>
           <p className="mt-1">
             Worked examples use fictional figures. This guide is general information, not tax or legal
             advice; confirm rules for your business with a chartered accountant.{" "}
