@@ -707,4 +707,114 @@ export const TOOL_GUIDES: Record<string, ToolGuide> = {
       { q: "Should I charge for cleaning chemicals separately?", a: "You can. If your price already includes materials, say so on the bill." },
     ],
   },
+
+  "grocery-bill": {
+    intro:
+      "A grocery or food-shop bill lists what a customer bought by weight, volume or piece, with the price of each line and a total. It works for a kirana store, dairy, bakery, sweet shop or ice-cream parlour. Food sellers are also expected to show their FSSAI licence or registration number on the bill, so this generator has a field for it.",
+    whenToUse: [
+      "You run a kirana, general store, dairy, bakery, sweet shop or ice-cream parlour.",
+      "A customer, a restaurant or an office wants a written bill for a bulk purchase.",
+      "You want to print a UPI QR on the bill so customers can pay on the spot.",
+    ],
+    fields: [
+      { name: "Item and Qty", meaning: "The product name and how much was sold. Use units such as KG, L or NOS so weight-based lines are clear." },
+      { name: "FSSAI Licence No.", meaning: "Your food business licence or registration number. Food sellers are expected to show it on bills." },
+      { name: "Payment Mode", meaning: "Cash, UPI or card, which helps when you match the day's sales to your bank." },
+      { name: "GST", meaning: "Switch it on only if you are registered. Many small shops are below the limit and do not charge GST." },
+    ],
+    example: {
+      title: "Example: weekly grocery bill (fictional figures)",
+      head: ["Item", "Qty", "Rate", "Amount"],
+      rows: [
+        ["Basmati rice, per kg", "5", "₹92", "₹460"],
+        ["Toor dal, per kg", "2", "₹150", "₹300"],
+        ["Sunflower oil, 1 L pouch", "2", "₹135", "₹270"],
+        ["Sugar, per kg", "3", "₹46", "₹138"],
+        ["Milk, 500 ml", "4", "₹34", "₹136"],
+      ],
+      note: "The total is ₹1,304. This shop is not registered for GST, so no tax is added.",
+    },
+    tips: [
+      "Write the unit with every quantity. A line that says only 5 invites an argument about kilos versus packets.",
+      "Never sell above the printed MRP on packaged goods.",
+      "Keep a numbered series even for small bills; it makes the day's closing much easier.",
+    ],
+    faqs: [
+      { q: "Is the FSSAI number required on a grocery bill?", a: "Food businesses are expected to display their FSSAI licence or registration number on their bills and premises. Check the current FSSAI rules for your category." },
+      { q: "Can a bakery or ice-cream parlour use this bill?", a: "Yes. It works for any food shop that sells by item, weight or piece. See our guides on bakery and ice-cream parlour bills." },
+    ],
+  },
+
+  "hardware-bill": {
+    intro:
+      "A hardware shop bill has to carry sizes, brands and units, because a pipe of one inch and a pipe of three-quarter inch look the same on a short description. It also often travels with the goods, so a delivery address and vehicle number are useful. Contractors and builders ask for HSN-coded bills when they claim input credit.",
+    whenToUse: [
+      "You sell hardware, electricals, paints, pipes or building material.",
+      "A contractor needs an itemised bill for a site and wants HSN codes.",
+      "Goods go out on a vehicle and the bill should carry the delivery address.",
+    ],
+    fields: [
+      { name: "Item / Size", meaning: "The product with its size, grade or brand, such as PVC pipe 1 inch, 3 m." },
+      { name: "HSN", meaning: "The goods classification code. A registered seller prints it so the buyer can claim credit." },
+      { name: "Delivery / Site Address", meaning: "Where the goods are being sent, if different from the billing address." },
+      { name: "Customer Order Ref.", meaning: "The buyer's purchase order or job reference, useful for contractors with several sites." },
+    ],
+    example: {
+      title: "Example: small site purchase (fictional figures)",
+      head: ["Item", "Qty", "Rate", "Amount"],
+      rows: [
+        ["PVC pipe 1 inch, 3 m", "10", "₹185", "₹1,850"],
+        ["Copper wire 1.5 sq mm, 90 m coil", "2", "₹2,100", "₹4,200"],
+        ["Wall putty, 20 kg bag", "3", "₹840", "₹2,520"],
+        ["Brass door hinge 4 inch", "12", "₹65", "₹780"],
+        ["Wood screws 2 inch, box of 100", "4", "₹90", "₹360"],
+      ],
+      note: "The total is ₹9,710 with no GST, as this shop is below the registration limit. A registered shop would show HSN and tax on each line.",
+    },
+    tips: [
+      "Write sizes and brands; they settle most return arguments before they start.",
+      "State which items cannot be returned, such as cut-to-length pipe or wire.",
+      "If you are registered, print the correct HSN and tax rate on each line.",
+    ],
+    faqs: [
+      { q: "Do I need HSN codes on a hardware bill?", a: "A registered seller prints HSN codes on tax invoices; the number of digits depends on turnover. Small unregistered shops can leave them out." },
+      { q: "Can I add a vehicle number to the bill?", a: "Yes. The generator has a vehicle number and delivery address field for goods that go out on a vehicle." },
+    ],
+  },
+
+  "salon-bill": {
+    intro:
+      "A salon bill should show what service was done, by whom and what products were sold, in separate groups. Customers who book regularly like to see the stylist and the date, and packages and memberships need their own reference. This generator splits services and products and lets you switch GST on or off.",
+    whenToUse: [
+      "You run a hair salon, beauty parlour, barber shop or spa.",
+      "A customer buys a package or membership and wants a clear record.",
+      "You sell retail products alongside services and want them listed apart.",
+    ],
+    fields: [
+      { name: "Services and Products", meaning: "Two groups on the bill, so the customer sees the work done and the products bought separately." },
+      { name: "Stylist / Therapist", meaning: "The person who did the service, which helps with repeat bookings and staff incentives." },
+      { name: "Visit Date", meaning: "The day of the service, which matters for package and refund policies." },
+      { name: "Membership / Package No.", meaning: "A reference for prepaid packages so each visit can be deducted properly." },
+    ],
+    example: {
+      title: "Example: salon visit (fictional figures)",
+      head: ["Item", "Qty", "Price", "Amount"],
+      rows: [
+        ["Haircut and blow-dry (service)", "1", "₹600", "₹600"],
+        ["Hair spa, medium length (service)", "1", "₹1,200", "₹1,200"],
+        ["Threading, eyebrows (service)", "1", "₹60", "₹60"],
+        ["Hair serum, 100 ml (product)", "1", "₹450", "₹450"],
+      ],
+      note: "Services come to ₹1,860, the product to ₹450, and the bill totals ₹2,310. A registered salon would add GST at the rate that applies to its services.",
+    },
+    tips: [
+      "List products apart from services; products can carry a different tax treatment.",
+      "Write your redo or correction policy on the bill.",
+      "For packages, show how many sessions are left after each visit.",
+    ],
+    faqs: [
+      { q: "Do salons charge GST?", a: "Only once registered. Registered salons generally charge GST on services, and the rate depends on the type of service. Confirm with an accountant." },
+      { q: "Can I use one bill for a package and a single visit?", a: "Yes. Use the package number field for prepaid packages and bill single visits normally." },
+    ],
+  },
 };

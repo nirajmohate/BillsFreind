@@ -46,6 +46,14 @@ export default function About() {
 
       <section className="mt-10 space-y-4 text-sm leading-relaxed text-muted-foreground" data-testid="about-editorial">
         <h2 className="font-heading text-lg font-bold text-foreground">Who runs BillsFreind</h2>
+        <img
+          src="/team/founder.jpg"
+          alt="Founder of BillsFreind"
+          width={240}
+          height={298}
+          loading="lazy"
+          className="h-auto w-28 rounded-xl border border-border/80 object-cover"
+        />
         <p>
           BillsFreind is an independent project built and maintained from India. There is no
           large company behind it: the generators, the guides and the support emails are handled

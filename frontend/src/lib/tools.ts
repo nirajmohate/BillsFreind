@@ -284,6 +284,37 @@ export const TOOL_PRESETS: ToolPreset[] = [
     itemKinds: [{ id: "part", label: "Materials / Consumables" }, { id: "labour", label: "Service Charges" }],
     extraFields: [E("siteAddress", "Site Address"), E("serviceType", "Type of Cleaning", "text", "Deep clean / Sofa / Bathroom / Office"), E("areaSize", "Area / Size", "text", "2 BHK · 1,100 sq ft"), E("serviceDate", "Service Date", "date"), E("technician", "Team Lead / Cleaner"), E("warrantyPeriod", "Re-clean Guarantee")],
   },
+  {
+    id: "grocery-bill", layout: "cashmemo", name: "Grocery & Food Shop Bill", docTitle: "GROCERY BILL / CASH MEMO", category: "business", badge: "Retail Shop",
+    description: "Bill for kirana, grocery, bakery, sweet shop or ice-cream parlour — items by kg, litre or piece, FSSAI number, payment mode, UPI QR and optional GST.",
+    seoTitle: "Free Grocery Shop Bill Generator (Kirana, Bakery) | BillsFreind",
+    seoDescription: "Make a grocery, bakery or food shop bill with items by kg or piece, FSSAI number, UPI QR and optional GST. Free, no sign-up, instant PDF.",
+    accent: "#15803D", taxMode: "gst", gstOptional: true, amountMode: "items", numberPrefix: "GRO", numberLabel: "Bill No.",
+    fromLabel: "Shop Details", toLabel: "Customer", amountLabel: "Total Payable", itemLabel: "Item",
+    qtyLabel: "Qty", rateLabel: "Rate", showHsn: false,
+    extraFields: [E("counter", "Counter / Cashier"), E("paymentMode", "Payment Mode", "text", "Cash / UPI / Card"), E("fssai", "FSSAI Licence No.", "text", "14-digit number")],
+  },
+  {
+    id: "hardware-bill", layout: "cashmemo", name: "Hardware Shop Bill", docTitle: "HARDWARE BILL / CASH MEMO", category: "business", badge: "Retail Shop",
+    description: "Bill for hardware, electrical, paint or plumbing-material shops — items by piece, metre, kg or bag, HSN codes, delivery address, vehicle number and optional GST.",
+    seoTitle: "Free Hardware Shop Bill Format & Generator | BillsFreind",
+    seoDescription: "Make a hardware shop bill with units, HSN codes, delivery address, vehicle number and optional GST. Free, no sign-up, instant PDF.",
+    accent: "#B45309", taxMode: "gst", gstOptional: true, amountMode: "items", numberPrefix: "HW", numberLabel: "Bill No.",
+    fromLabel: "Shop Details", toLabel: "Customer", amountLabel: "Total Payable", itemLabel: "Item / Size",
+    qtyLabel: "Qty", rateLabel: "Rate", showHsn: true,
+    extraFields: [E("deliveryAddress", "Delivery / Site Address"), E("vehicleNumber", "Vehicle No."), E("orderRef", "Customer Order Ref."), E("paymentMode", "Payment Mode", "text", "Cash / UPI / Credit")],
+  },
+  {
+    id: "salon-bill", layout: "cashmemo", name: "Salon & Parlour Bill", docTitle: "SALON BILL", category: "business", badge: "Beauty & Care",
+    description: "Bill for hair salon, beauty parlour, barber or spa — services and products listed separately, stylist, visit date, package number and optional GST.",
+    seoTitle: "Free Salon & Beauty Parlour Bill Generator | BillsFreind",
+    seoDescription: "Make a salon or parlour bill with services and products listed separately, stylist name, visit date and optional GST. Free, no sign-up, instant PDF.",
+    accent: "#BE185D", taxMode: "gst", gstOptional: true, amountMode: "items", numberPrefix: "SAL", numberLabel: "Bill No.",
+    fromLabel: "Salon Details", toLabel: "Customer", amountLabel: "Total Payable", itemLabel: "Service / Product",
+    qtyLabel: "Qty", rateLabel: "Price", showHsn: false,
+    itemKinds: [{ id: "labour", label: "Services" }, { id: "part", label: "Products" }],
+    extraFields: [E("visitDate", "Visit Date", "date"), E("stylist", "Stylist / Therapist"), E("paymentMode", "Payment Mode", "text", "Cash / UPI / Card"), E("packageNo", "Membership / Package No.")],
+  },
 ];
 
 
@@ -511,6 +542,49 @@ export function sampleDoc(preset: ToolPreset): DocData {
       base.items[3].kind = "part";
       base.extra = { siteAddress: "Flat 12, Greenview Residency, Aundh, Pune", serviceType: "Deep cleaning + sofa shampooing", areaSize: "2 BHK · about 1,000 sq ft", serviceDate: todayISO(), technician: "Team of 3 — lead: Sunita", warrantyPeriod: "Free re-clean of missed spots within 48 hours" };
       base.notes = "Please inspect the work before the team leaves. Payment due on completion.";
+      break;
+    case "grocery-bill":
+      base.business = { ...SAMPLE_BUSINESS, name: "Gupta Kirana & Dairy", address: "Shop 4, Market Road,\nNashik, Maharashtra 422002", phone: "+91 98220 41877", email: "", gstin: "", pan: "", upiId: "guptakirana@okaxis" };
+      base.client = { ...base.client, name: "Walk-in customer", address: "", phone: "", gstin: "", pan: "", email: "" };
+      base.items = items([
+        ["Basmati rice", "", 5, "KG", 92, 0],
+        ["Toor dal", "", 2, "KG", 150, 0],
+        ["Sunflower oil (1 L pouch)", "", 2, "NOS", 135, 0],
+        ["Sugar", "", 3, "KG", 46, 0],
+        ["Full-cream milk (500 ml)", "", 4, "NOS", 34, 0],
+      ]);
+      base.taxMode = "none";
+      base.extra = { counter: "Counter 1", paymentMode: "UPI", fssai: "" };
+      base.notes = "Goods once sold will not be taken back. Fresh items can be exchanged on the same day.";
+      break;
+    case "hardware-bill":
+      base.business = { ...SAMPLE_BUSINESS, name: "Patil Hardware & Electricals", address: "Gala 7, Industrial Road,\nKolhapur, Maharashtra 416003", phone: "+91 98500 33214", email: "", gstin: "", pan: "", upiId: "patilhardware@okhdfcbank" };
+      base.client = { ...base.client, name: "Mr. Santosh Jadhav", address: "Plot 18, Shivaji Nagar,\nKolhapur 416012", phone: "+91 98906 11820", gstin: "", pan: "", email: "" };
+      base.items = items([
+        ["PVC pipe 1 inch, 3 m length", "3917", 10, "NOS", 185, 0],
+        ["Copper wire 1.5 sq mm, 90 m coil", "8544", 2, "NOS", 2100, 0],
+        ["Wall putty, 20 kg bag", "3214", 3, "BAG", 840, 0],
+        ["Door hinge 4 inch, brass finish", "8302", 12, "NOS", 65, 0],
+        ["Wood screws 2 inch, box of 100", "7318", 4, "BOX", 90, 0],
+      ]);
+      base.taxMode = "none";
+      base.extra = { deliveryAddress: "Plot 18, Shivaji Nagar, Kolhapur", vehicleNumber: "", orderRef: "", paymentMode: "UPI" };
+      base.notes = "Electrical items carry the manufacturer's warranty. Cut-to-length pipe and wire cannot be returned.";
+      break;
+    case "salon-bill":
+      base.business = { ...SAMPLE_BUSINESS, name: "Glow Unisex Salon", address: "Shop 11, Station Road,\nThane, Maharashtra 400601", phone: "+91 98200 71145", email: "", gstin: "", pan: "", upiId: "glowsalon@okicici" };
+      base.client = { ...base.client, name: "Ms. Pooja Naik", address: "", phone: "+91 98334 20961", gstin: "", pan: "", email: "" };
+      base.items = items([
+        ["Haircut and blow-dry", "", 1, "NOS", 600, 0],
+        ["Hair spa (medium length)", "", 1, "NOS", 1200, 0],
+        ["Threading, eyebrows", "", 1, "NOS", 60, 0],
+        ["Hair serum, 100 ml", "", 1, "NOS", 450, 0],
+      ]);
+      base.items[0].kind = "labour"; base.items[1].kind = "labour"; base.items[2].kind = "labour";
+      base.items[3].kind = "part";
+      base.taxMode = "none";
+      base.extra = { visitDate: todayISO(), stylist: "Rekha", paymentMode: "UPI", packageNo: "" };
+      base.notes = "Please tell us within 48 hours if you are not happy with a service; we will correct it free of charge.";
       break;
   }
   return base;
