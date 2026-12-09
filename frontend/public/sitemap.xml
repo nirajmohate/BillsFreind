@@ -2,133 +2,151 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.billsfreind.in/</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1</priority>
   </url>
   <url>
     <loc>https://www.billsfreind.in/gst-invoice</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.billsfreind.in/general-bill</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.billsfreind.in/payment-receipt</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.billsfreind.in/quotation-estimate</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.billsfreind.in/purchase-order</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.billsfreind.in/delivery-challan</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.billsfreind.in/rent-receipt</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.billsfreind.in/salary-slip</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.billsfreind.in/driver-salary</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.billsfreind.in/fuel-bill</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.billsfreind.in/restaurant-bill</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.billsfreind.in/hotel-stay-bill</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.billsfreind.in/cab-trip-receipt</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.billsfreind.in/wifi-internet-bill</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.billsfreind.in/medical-pharmacy-bill</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.billsfreind.in/electrician-bill</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.billsfreind.in/plumber-bill</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.billsfreind.in/mechanic-bill</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.billsfreind.in/ac-repair-bill</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.billsfreind.in/cleaning-bill</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.billsfreind.in/grocery-bill</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.billsfreind.in/hardware-bill</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.billsfreind.in/salon-bill</loc>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.billsfreind.in/blog</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -235,38 +253,86 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.billsfreind.in/blog/grocery-shop-bill-format-india</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.billsfreind.in/blog/bakery-bill-format-with-example</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.billsfreind.in/blog/hardware-shop-bill-format-with-gst</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.billsfreind.in/blog/ice-cream-parlour-bill-format</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.billsfreind.in/blog/salon-and-beauty-parlour-bill-format</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.billsfreind.in/blog/how-to-add-upi-qr-code-on-bill</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.billsfreind.in/blog/fuel-expense-record-small-transport-business</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.billsfreind.in/blog/broadband-wifi-bill-format-local-isp-and-pg</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.billsfreind.in/upi-qr</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.billsfreind.in/about</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://www.billsfreind.in/contact</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://www.billsfreind.in/privacy</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://www.billsfreind.in/terms</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://www.billsfreind.in/disclaimer</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>

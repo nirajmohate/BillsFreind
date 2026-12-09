@@ -1,3 +1,4 @@
+import { SHOP_POSTS } from "./blogShops";
 export type Block =
   | { t: "h2"; id: string; text: string }
   | { t: "p"; text: string }
@@ -30,10 +31,11 @@ export interface BlogPost {
   faqs: Array<{ q: string; a: string }>;
 }
 
-export const BLOG_AUTHOR = "BillsFreind Team";
+export const BLOG_AUTHOR = "Niraj Mohate";
+export const BLOG_AUTHOR_ROLE = "Founder, BillsFreind";
 
 // -------------------------------------------------------------------- posts
-export const BLOG_POSTS: BlogPost[] = [
+const BASE_POSTS: BlogPost[] = [
   {
     slug: "how-to-make-ac-repair-service-bill",
     title: "How to Make an AC Repair Service Bill",
@@ -2094,6 +2096,8 @@ export const BLOG_POSTS: BlogPost[] = [
 ];
 
 // -------------------------------------------------------------------- helpers
+export const BLOG_POSTS: BlogPost[] = [...BASE_POSTS, ...SHOP_POSTS];
+
 export const getPost = (slug: string | undefined): BlogPost | undefined => BLOG_POSTS.find((p) => p.slug === slug);
 
 export const postsForTool = (toolId: string): BlogPost[] => BLOG_POSTS.filter((p) => p.relatedTools.includes(toolId));
