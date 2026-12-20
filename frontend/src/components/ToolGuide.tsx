@@ -1,4 +1,7 @@
 import { TOOL_GUIDES } from "@/lib/toolGuides";
+import { ContentSlider } from "@/components/ContentSlider";
+import { TOOL_SCENARIOS } from "@/lib/toolScenarios";
+import { DocAnatomy, MistakesAndChecklist, ProcessFlow } from "@/components/ToolInfographics";
 import type { ToolPreset } from "@/lib/types";
 
 /** Unique, tool-specific guidance shown under each generator (content lives in lib/toolGuides.ts). */
@@ -9,11 +12,14 @@ export function ToolGuide({ preset }: { preset: ToolPreset }) {
     <section className="no-print mt-16 max-w-3xl" data-testid="tool-guide">
       <h2 className="font-heading text-xl font-bold tracking-tight">About this {preset.docTitle.toLowerCase()} generator</h2>
       <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{g.intro}</p>
+      <ProcessFlow />
 
       <h3 className="mt-8 font-heading text-base font-bold">When to use it</h3>
       <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-muted-foreground">
         {g.whenToUse.map((x) => <li key={x}>{x}</li>)}
       </ul>
+
+      <DocAnatomy preset={preset} />
 
       <h3 className="mt-8 font-heading text-base font-bold">What the fields mean</h3>
       <dl className="mt-3 space-y-2 text-sm leading-relaxed">
@@ -46,6 +52,10 @@ export function ToolGuide({ preset }: { preset: ToolPreset }) {
       <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-muted-foreground">
         {g.tips.map((x) => <li key={x}>{x}</li>)}
       </ul>
+
+      {TOOL_SCENARIOS[preset.id] && <ContentSlider heading="Real-world examples" slides={TOOL_SCENARIOS[preset.id]} />}
+
+      <MistakesAndChecklist presetId={preset.id} />
     </section>
   );
 }

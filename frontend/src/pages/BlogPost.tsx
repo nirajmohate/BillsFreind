@@ -7,6 +7,7 @@ import { BLOG_AUTHOR, BLOG_AUTHOR_ROLE, getPost, otherPosts, postPath, readingMi
 import { formatDate } from "@/lib/format";
 import { postJsonLd } from "@/lib/seo";
 import { getPreset } from "@/lib/tools";
+import { DocAnatomy } from "@/components/ToolInfographics";
 import NotFound from "@/pages/NotFound";
 
 export default function BlogPost() {
@@ -49,6 +50,20 @@ export default function BlogPost() {
           </p>
         </header>
 
+        <dl className="mt-6 grid grid-cols-2 gap-3 text-center sm:grid-cols-4" data-testid="post-glance">
+          {[
+            [`${readingMinutes(post)} min`, "Reading time"],
+            [String(toc.length), "Sections"],
+            [String(post.faqs.length), "FAQs answered"],
+            [formatDate(post.updated), "Last updated"],
+          ].map(([v, l]) => (
+            <div key={l} className="rounded-xl border border-border/80 bg-card px-2 py-3">
+              <dt className="order-2 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">{l}</dt>
+              <dd className="font-heading text-base font-bold text-foreground">{v}</dd>
+            </div>
+          ))}
+        </dl>
+
         <nav aria-label="Table of contents" className="mt-6 rounded-xl border border-border/80 bg-card p-4">
           <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">In this guide</p>
           <ol className="mt-2 grid gap-x-6 gap-y-1 text-sm sm:grid-cols-2">
@@ -59,6 +74,17 @@ export default function BlogPost() {
         </nav>
 
         <div className="mt-8"><BlogBlocks blocks={post.body} /></div>
+
+        {tools[0] && (
+          <section aria-label="What the generated document looks like" className="mt-10 rounded-2xl border border-border/80 bg-card/50 p-5">
+            <h2 className="font-heading text-xl font-bold tracking-tight">What to fill in: {tools[0].name}</h2>
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+              The free <Link to={`/${tools[0].id}`} className="font-semibold text-foreground underline">{tools[0].name.toLowerCase()} generator</Link> lays
+              the document out in these parts. The numbers match the fields explained below.
+            </p>
+            <DocAnatomy preset={tools[0]} />
+          </section>
+        )}
 
         <section aria-labelledby="faq-heading" className="mt-12">
           <h2 id="faq-heading" className="font-heading text-2xl font-bold tracking-tight">Frequently asked questions</h2>
