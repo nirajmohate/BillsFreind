@@ -35,6 +35,7 @@ try {
   const blog = await server.ssrLoadModule("/src/lib/blog.ts");
   const { TOOL_GUIDES } = await server.ssrLoadModule("/src/lib/toolGuides.ts");
   const { TOOL_SCENARIOS } = await server.ssrLoadModule("/src/lib/toolScenarios.ts");
+  const { PAGE_CONTENT } = await server.ssrLoadModule("/src/lib/pageContent.ts");
   const { TOOL_EXTRAS } = await server.ssrLoadModule("/src/lib/toolExtras.ts");
   const { DocAnatomy } = await server.ssrLoadModule("/src/components/ToolInfographics.tsx");
   const { BLOG_POSTS, BLOG_AUTHOR, bodyHtml, postPath, readingMinutes, otherPosts } = blog;
@@ -104,6 +105,16 @@ try {
       </main>`;
   }
 
+  function longFormHtml(id) {
+    const c = PAGE_CONTENT[id];
+    if (!c) return "";
+    return `<section><h2>${esc(c.title)}</h2>` + c.sections.map((s) =>
+      `<h3>${esc(s.h)}</h3>` + (s.p || []).map((t) => `<p>${esc(t)}</p>`).join("") +
+      (s.list ? `<ul>${s.list.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : "") +
+      (s.table ? `<table><thead><tr>${s.table.head.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${s.table.rows.map((r) => `<tr>${r.map((c2) => `<td>${esc(c2)}</td>`).join("")}</tr>`).join("")}</tbody></table>` : "")
+    ).join("") + `</section>`;
+  }
+
   function render(meta, content) {
     return template
       .replace(/<title>[\s\S]*?<\/title>/, () => `<title>${esc(meta.title)}</title>`)
@@ -126,7 +137,7 @@ try {
     noscriptBlock({
       h1: "Free invoice & bill generator, done in under a minute.",
       description: home.description,
-      extra: `<h2>Frequently asked questions</h2>${HOME_FAQS.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join("")}`,
+      extra: longFormHtml("home") + `<h2>Frequently asked questions</h2>${HOME_FAQS.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join("")}`,
     }),
   ));
   pages.push({ loc: "/", changefreq: home.changefreq, priority: home.priority });
@@ -165,7 +176,7 @@ try {
     noscriptBlock({
       h1: "Billing guides for Indian businesses",
       description: bm.description,
-      extra: `<ul>${BLOG_POSTS.map((p) => `<li><a href="${postPath(p)}">${esc(p.title)}</a> — ${esc(p.excerpt)}</li>`).join("")}</ul>`,
+      extra: longFormHtml("blog") + `<ul>${BLOG_POSTS.map((p) => `<li><a href="${postPath(p)}">${esc(p.title)}</a> — ${esc(p.excerpt)}</li>`).join("")}</ul>`,
     }),
   ));
   pages.push({ loc: bm.path, changefreq: bm.changefreq, priority: bm.priority, lastmod: BLOG_POSTS.map((p) => p.updated).sort().pop() });
@@ -179,7 +190,7 @@ try {
   // Static pages
   for (const key of ["upiQr", "about", "contact", "privacy", "terms", "disclaimer", "dashboard"]) {
     const m = PAGE_META[key];
-    await write(m.path, render(m, noscriptBlock({ h1: m.title.split(" | ")[0], description: m.description })));
+    await write(m.path, render(m, noscriptBlock({ h1: m.title.split(" | ")[0], description: m.description, extra: longFormHtml(key) })));
     if (!m.noindex) pages.push({ loc: m.path, changefreq: m.changefreq, priority: m.priority });
   }
 

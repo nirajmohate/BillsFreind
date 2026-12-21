@@ -1,4 +1,5 @@
 import { SHOP_POSTS } from "./blogShops";
+import { TRENDING_POSTS } from "./blogTrending";
 export type Block =
   | { t: "h2"; id: string; text: string }
   | { t: "p"; text: string }
@@ -2096,7 +2097,7 @@ const BASE_POSTS: BlogPost[] = [
 ];
 
 // -------------------------------------------------------------------- helpers
-export const BLOG_POSTS: BlogPost[] = [...BASE_POSTS, ...SHOP_POSTS];
+export const BLOG_POSTS: BlogPost[] = [...BASE_POSTS, ...SHOP_POSTS, ...TRENDING_POSTS];
 
 export const getPost = (slug: string | undefined): BlogPost | undefined => BLOG_POSTS.find((p) => p.slug === slug);
 

@@ -1,3 +1,4 @@
+import { LongForm } from "@/components/LongForm";
 import { useEffect, useState } from "react";
 import QRCode from "qrcode";
 import { Copy, Download, QrCode } from "lucide-react";
@@ -94,6 +95,7 @@ export default function UpiQr() {
           )}
         </div>
       </div>
+      <LongForm id="upiQr" className="mt-14" />
     </main>
   );
 }

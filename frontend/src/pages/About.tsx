@@ -1,3 +1,4 @@
+import { LongForm } from "@/components/LongForm";
 import { Link } from "react-router-dom";
 import { Seo } from "@/components/Seo";
 import { PAGE_META } from "@/lib/seo";
@@ -77,6 +78,8 @@ export default function About() {
           accounting advice.
         </p>
       </section>
+
+      <LongForm id="about" className="mt-10 !mx-0" />
 
       <div className="mt-8">
         <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">Follow along</p>

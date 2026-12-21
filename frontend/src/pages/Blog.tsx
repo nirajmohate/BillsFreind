@@ -1,3 +1,4 @@
+import { LongForm } from "@/components/LongForm";
 import { Link } from "react-router-dom";
 import { ArrowRight, Clock } from "lucide-react";
 import { Seo } from "@/components/Seo";
@@ -42,6 +43,8 @@ export default function Blog() {
           </li>
         ))}
       </ul>
+
+      <LongForm id="blog" className="mt-14 !mx-0" />
 
       <section className="mt-14 rounded-2xl border border-border/80 bg-card p-6" aria-label="Follow BillsFreind">
         <h2 className="font-heading text-lg font-bold">Want more tips and tutorials?</h2>
