@@ -1,3 +1,4 @@
+import { LongForm } from "@/components/LongForm";
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { ArrowRight, BadgeCheck, Lock, Printer, ShieldOff, WifiOff } from "lucide-react";
@@ -187,6 +188,7 @@ export default function Home() {
           })}
         </div>
       </section>
+      <LongForm id="home" className="mt-16 px-4 sm:px-6" />
     </main>
   );
 }

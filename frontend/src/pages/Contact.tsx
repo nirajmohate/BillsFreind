@@ -1,3 +1,4 @@
+import { LongForm } from "@/components/LongForm";
 import { useState } from "react";
 import { toast } from "sonner";
 import { Copy, Mail } from "lucide-react";
@@ -86,6 +87,7 @@ export default function Contact() {
           ))}
         </div>
       </div>
+      <LongForm id="contact" className="mt-14 !mx-0" />
     </main>
   );
 }
